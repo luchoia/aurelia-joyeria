@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aurelia Fine Jewellery</title>
+    <link rel="icon" href="data:," />
+    <meta name="description" content="Aurelia — an interactive 4K WebGL2 fine jewellery stack. Wear each piece, switch day and night light, and inspect every stone up close." />
+    <meta property="og:title" content="Aurelia Fine Jewellery" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app" data-mood="day" data-mode="stage" data-ready="false">
+      <div class="intro-veil" id="introVeil" aria-hidden="true">
+        <div class="intro-lockup">
+          <div class="intro-wordmark">Aurelia</div>
+          <div class="intro-rule"></div>
+        </div>
+      </div>
+
+      <main class="stage-viewport" id="stageViewport">
+        <canvas id="glCanvas" class="stage-canvas"></canvas>
+        <img id="macroA" class="macro-media hidden" alt="" decoding="async" />
+        <img id="macroB" class="macro-media hidden" alt="" decoding="async" />
+
+        <div id="opticsDivider" class="optics-divider hidden" aria-hidden="true">
+          <div class="optics-handle" id="opticsHandle"><span class="optics-arrows"></span></div>
+          <div class="optics-readout" id="opticsReadout">
+            <span id="readoutDepth">0.46 m</span><span class="readout-sep">/</span><span id="readoutLabel">Travertine</span>
+          </div>
+          <div class="optics-side-tag optics-side-left">Photograph</div>
+          <div class="optics-side-tag optics-side-right" id="opticsRightTag">Perception</div>
+        </div>
+        <div id="opticsBandTags" class="optics-band-tags hidden" aria-hidden="true">
+          <span>Normals</span><span>Depth</span><span>Materials</span><span>Instances</span>
+        </div>
+      </main>
+
+      <header class="top-bar">
+        <button class="wordmark" id="wordmarkBtn" type="button" aria-label="Aurelia home">Aurelia</button>
+        <div class="hover-whisper" id="hoverWhisper" aria-live="polite">
+          <div class="whisper-title" id="whisperTitle"></div>
+          <div class="whisper-meta" id="whisperMeta"></div>
+        </div>
+        <nav class="top-actions" aria-label="Lighting and bag">
+          <div class="mood-switch" role="group" aria-label="Lighting">
+            <button class="icon-btn active" id="dayBtn" type="button" aria-label="Day light" aria-pressed="true" title="Day (D)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4.2" />
+                <path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7" />
+              </svg>
+            </button>
+            <button class="icon-btn" id="nightBtn" type="button" aria-label="Night light" aria-pressed="false" title="Night (N)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.5 8.5 0 1 0 10.8 10.8Z" />
+              </svg>
+            </button>
+          </div>
+          <button class="icon-btn bag-btn" id="bagBtn" type="button" aria-label="Bag" aria-expanded="false" title="Bag">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 8h12l1 12.2H5L6 8Z" /><path d="M9 8V6.2a3 3 0 0 1 6 0V8" />
+            </svg>
+            <span class="bag-count is-gone" id="bagCount">0</span>
+          </button>
+        </nav>
+      </header>
+
+      <aside class="detail-panel hidden" id="detailPanel" aria-label="Piece details">
+        <div class="detail-inner">
+          <h1 class="detail-title" id="detailTitle"></h1>
+          <p class="detail-desc" id="detailDesc"></p>
+          <dl class="detail-specs">
+            <div class="spec-row"><dt>Metal</dt><dd id="detailMetal"></dd></div>
+            <div class="spec-row"><dt>Stones</dt><dd id="detailStones"></dd></div>
+            <div class="spec-row"><dt>View</dt><dd id="detailView"></dd></div>
+            <div class="spec-row"><dt>Price</dt><dd id="detailPrice"></dd></div>
+          </dl>
+          <button class="angle-thumb-btn is-gone" id="detailAngleBtn" type="button" aria-label="Switch to alternate view">
+            <img id="detailAngleThumb" class="angle-thumb-img" alt="Alternate view" decoding="async" />
+          </button>
+          <div class="detail-actions">
+            <button class="purchase-btn" id="detailPurchaseBtn" type="button">Purchase</button>
+            <button class="action-link" id="detailContextBtn" type="button">Show with stack</button>
+            <button class="action-link" id="detailCloseBtn" type="button">Return to hand</button>
+          </div>
+          <div class="detail-pager">
+            <button class="arrow-btn" id="detailPrevBtn" type="button" aria-label="Previous piece" title="Previous">
+              <svg width="24" height="12" viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 6H2" /><path d="M7 1.5 2 6l5 4.5" /></svg>
+            </button>
+            <button class="arrow-btn" id="detailNextBtn" type="button" aria-label="Next piece" title="Next">
+              <svg width="24" height="12" viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h21" /><path d="M17 1.5 22 6l-5 4.5" /></svg>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="bag-backdrop hidden" id="bagBackdrop" aria-hidden="true"></div>
+      <aside class="bag-drawer hidden" id="bagDrawer" aria-label="Bag" aria-hidden="true">
+        <div class="bag-header">
+          <h2 class="bag-title">Bag</h2>
+          <button class="icon-btn active" id="bagCloseBtn" type="button" aria-label="Close bag">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" /></svg>
+          </button>
+        </div>
+        <div class="bag-items" id="bagItems"></div>
+        <div class="bag-footer" id="bagFooter">
+          <div class="bag-total-row"><span>Subtotal</span><span id="bagSubtotal">$0</span></div>
+          <button class="purchase-btn bag-checkout-btn" id="bagCheckoutBtn" type="button">Checkout</button>
+          <p class="bag-note is-gone" id="bagCheckoutNote">Private preview, checkout is disabled.</p>
+        </div>
+      </aside>
+
+      <div class="optics-bar hidden" id="opticsBar" role="tablist" aria-label="Perception layer">
+        <button class="text-btn active" data-layer="0" type="button">Composite</button>
+        <button class="text-btn" data-layer="1" type="button">Surface normals</button>
+        <button class="text-btn" data-layer="2" type="button">Metric depth</button>
+        <button class="text-btn" data-layer="3" type="button">Materials</button>
+        <button class="text-btn" data-layer="4" type="button">Instances</button>
+      </div>
+
+      <footer class="bottom-bar" id="bottomBar">
+        <div class="tray" id="pieceTray" aria-label="Jewellery pieces"></div>
+        <div class="utility-links">
+          <button class="text-btn" id="opticsToggleBtn" type="button" title="Perception layers (hold Space)">Optics</button>
+          <button class="text-btn" id="wearAllBtn" type="button">Clear all</button>
+        </div>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

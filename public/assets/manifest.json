@@ -1,0 +1,647 @@
+{
+ "width": 2720,
+ "height": 1530,
+ "depthMinM": 0.317,
+ "depthMaxM": 2.4586,
+ "wristBox": [
+  0.06147,
+  0.37176,
+  0.37744,
+  0.44733
+ ],
+ "ringsBox": [
+  0.48644,
+  0.28469,
+  0.37878,
+  0.44893
+ ],
+ "ratioMax": 1.45,
+ "tileSize": [
+  3072,
+  2048
+ ],
+ "pieces": [
+  {
+   "id": 1,
+   "slug": "b1_paperclip",
+   "category": "Wrist",
+   "hero": true,
+   "name": "Pavé Paperclip Bracelet",
+   "metal": "18k Yellow Gold",
+   "stones": "1.85 ct Pavé Diamonds, F-G VS1",
+   "price": "$6,400",
+   "desc": "Long paperclip links, each front face set edge to edge with round brilliant diamonds. It closes with a hidden box clasp.",
+   "vizColor": [
+    232,
+    168,
+    92
+   ],
+   "center": [
+    0.19671,
+    0.59401
+   ],
+   "bbox": [
+    0.18044,
+    0.40489,
+    0.22542,
+    0.76695
+   ],
+   "zoomRect": [
+    0.05631,
+    0.39901,
+    0.39,
+    0.39
+   ],
+   "pixelCount": 21586,
+   "panelSide": "right",
+   "macros": {
+    "day": "./assets/macro/day_b1_paperclip.webp",
+    "night": "./assets/macro/night_b1_paperclip.webp"
+   }
+  },
+  {
+   "id": 2,
+   "slug": "b2_station",
+   "category": "Wrist",
+   "hero": false,
+   "name": "Solitaire Station Bracelet",
+   "metal": "18k Yellow Gold",
+   "stones": "1.10 ct Round & Pavé, F-G VS1",
+   "price": "$4,900",
+   "desc": "Pavé oval links, broken by two four-prong round brilliants that rest on top of the wrist.",
+   "vizColor": [
+    212,
+    188,
+    128
+   ],
+   "center": [
+    0.24938,
+    0.59698
+   ],
+   "bbox": [
+    0.2347,
+    0.4116,
+    0.27449,
+    0.76052
+   ],
+   "zoomRect": [
+    0.10898,
+    0.40198,
+    0.39,
+    0.39
+   ],
+   "pixelCount": 18782,
+   "panelSide": "right"
+  },
+  {
+   "id": 3,
+   "slug": "b3_collar_bangle",
+   "category": "Wrist",
+   "hero": false,
+   "name": "Collar Pavé Bangle",
+   "metal": "18k Yellow Gold",
+   "stones": "0.18 ct Collar Pavé, F-G VS1",
+   "price": "$3,800",
+   "desc": "Mirror-polished solid gold, hinged to close flush, finished with one narrow diamond collar.",
+   "vizColor": [
+    244,
+    206,
+    108
+   ],
+   "center": [
+    0.29369,
+    0.58812
+   ],
+   "bbox": [
+    0.28015,
+    0.4088,
+    0.31553,
+    0.74738
+   ],
+   "zoomRect": [
+    0.15329,
+    0.39312,
+    0.39,
+    0.39
+   ],
+   "pixelCount": 20429,
+   "panelSide": "right"
+  },
+  {
+   "id": 4,
+   "slug": "b4_pave_bangle",
+   "category": "Wrist",
+   "hero": true,
+   "name": "Pavé Hinged Bangle",
+   "metal": "18k White Gold",
+   "stones": "2.40 ct Micro-Pavé, E-F VVS2",
+   "price": "$7,200",
+   "desc": "Three tight rows of bright-cut micro-pavé run across the upper arch of a low, domed white gold bangle.",
+   "vizColor": [
+    172,
+    204,
+    232
+   ],
+   "center": [
+    0.3598,
+    0.59499
+   ],
+   "bbox": [
+    0.34589,
+    0.4088,
+    0.383,
+    0.75688
+   ],
+   "zoomRect": [
+    0.2194,
+    0.39999,
+    0.39,
+    0.39
+   ],
+   "pixelCount": 28162,
+   "panelSide": "right",
+   "macros": {
+    "day": "./assets/macro/day_b4_pave_bangle.webp",
+    "night": "./assets/macro/night_b4_pave_bangle.webp"
+   }
+  },
+  {
+   "id": 5,
+   "slug": "r1_pinky_solitaire",
+   "category": "Rings",
+   "hero": false,
+   "name": "Petite Pinky Solitaire",
+   "metal": "18k Yellow Gold",
+   "stones": "0.35 ct Solitaire & Pavé, F VS1",
+   "price": "$2,150",
+   "desc": "A four-prong solitaire scaled for the little finger, on a slender pavé band.",
+   "vizColor": [
+    228,
+    148,
+    178
+   ],
+   "center": [
+    0.60011,
+    0.63586
+   ],
+   "bbox": [
+    0.58847,
+    0.59123,
+    0.61436,
+    0.69251
+   ],
+   "zoomRect": [
+    0.41451,
+    0.49086,
+    0.29,
+    0.29
+   ],
+   "pixelCount": 3825,
+   "panelSide": "left"
+  },
+  {
+   "id": 6,
+   "slug": "r2_paired_bands",
+   "category": "Rings",
+   "hero": false,
+   "name": "Two-Tone Paired Bands",
+   "metal": "18k Yellow & White Gold",
+   "stones": "1.60 ct Shared-Prong, E-F VS1",
+   "price": "$4,100",
+   "desc": "One yellow gold and one white gold diamond band, made to be worn together.",
+   "vizColor": [
+    126,
+    212,
+    218
+   ],
+   "center": [
+    0.63692,
+    0.55188
+   ],
+   "bbox": [
+    0.6213,
+    0.49555,
+    0.65634,
+    0.61115
+   ],
+   "zoomRect": [
+    0.45132,
+    0.40688,
+    0.29,
+    0.29
+   ],
+   "pixelCount": 8252,
+   "panelSide": "left"
+  },
+  {
+   "id": 7,
+   "slug": "r3_midi_band",
+   "category": "Rings",
+   "hero": false,
+   "name": "Slim Midi Band",
+   "metal": "18k Yellow Gold",
+   "stones": "0.15 ct Round Brilliant, F VS1",
+   "price": "$1,250",
+   "desc": "Plain high-polish gold shaped to sit above the knuckle, with one flush-set diamond.",
+   "vizColor": [
+    238,
+    152,
+    98
+   ],
+   "center": [
+    0.72966,
+    0.63944
+   ],
+   "bbox": [
+    0.70542,
+    0.59263,
+    0.74504,
+    0.67736
+   ],
+   "zoomRect": [
+    0.54406,
+    0.49444,
+    0.29,
+    0.29
+   ],
+   "pixelCount": 3098,
+   "panelSide": "left"
+  },
+  {
+   "id": 8,
+   "slug": "r4_crown_solitaire",
+   "category": "Rings",
+   "hero": true,
+   "name": "Crown Round Solitaire",
+   "metal": "18k White Gold",
+   "stones": "1.50 ct Round Brilliant, E VVS1",
+   "price": "$11,800",
+   "desc": "An open four-prong crown lifts a round brilliant clear of a slim white gold band.",
+   "vizColor": [
+    168,
+    156,
+    236
+   ],
+   "center": [
+    0.67139,
+    0.45429
+   ],
+   "bbox": [
+    0.65776,
+    0.41811,
+    0.68743,
+    0.51575
+   ],
+   "zoomRect": [
+    0.48579,
+    0.30929,
+    0.29,
+    0.29
+   ],
+   "pixelCount": 5211,
+   "panelSide": "left",
+   "macros": {
+    "day": "./assets/macro/day_r4_crown_solitaire.webp",
+    "night": "./assets/macro/night_r4_crown_solitaire.webp"
+   }
+  },
+  {
+   "id": 9,
+   "slug": "r5_arc_solitaire",
+   "category": "Rings",
+   "hero": false,
+   "name": "Arc Solitaire Ring",
+   "metal": "18k Yellow Gold",
+   "stones": "0.52 ct Solitaire & Melee, F VS1",
+   "price": "$2,650",
+   "desc": "A small solitaire framed by diamond shoulders, shaped to sit near the fingertip.",
+   "vizColor": [
+    132,
+    214,
+    174
+   ],
+   "center": [
+    0.76555,
+    0.56374
+   ],
+   "bbox": [
+    0.74377,
+    0.52473,
+    0.78165,
+    0.60694
+   ],
+   "zoomRect": [
+    0.57995,
+    0.41874,
+    0.29,
+    0.29
+   ],
+   "pixelCount": 3875,
+   "panelSide": "left"
+  },
+  {
+   "id": 10,
+   "slug": "r6_index_solitaire",
+   "category": "Rings",
+   "hero": true,
+   "name": "Oval Index Solitaire",
+   "metal": "18k Yellow Gold",
+   "stones": "1.15 ct Oval Brilliant, F VS1",
+   "price": "$8,900",
+   "desc": "A high-set oval brilliant on a tapered yellow gold shank, made for the index finger.",
+   "vizColor": [
+    240,
+    232,
+    216
+   ],
+   "center": [
+    0.67028,
+    0.35478
+   ],
+   "bbox": [
+    0.65602,
+    0.31962,
+    0.6879,
+    0.42035
+   ],
+   "zoomRect": [
+    0.48468,
+    0.20978,
+    0.29,
+    0.29
+   ],
+   "pixelCount": 5979,
+   "panelSide": "left",
+   "macros": {
+    "day": "./assets/macro/day_r6_index_solitaire.webp",
+    "night": "./assets/macro/night_r6_index_solitaire.webp"
+   }
+  }
+ ],
+ "sparkles": [
+  [
+   0.20993,
+   0.41961,
+   0.0055,
+   1
+  ],
+  [
+   0.19301,
+   0.54706,
+   0.0055,
+   1
+  ],
+  [
+   0.20221,
+   0.41634,
+   0.0055,
+   1
+  ],
+  [
+   0.20074,
+   0.45033,
+   0.0055,
+   1
+  ],
+  [
+   0.19375,
+   0.65294,
+   0.0055,
+   1
+  ],
+  [
+   0.19301,
+   0.56536,
+   0.0055,
+   1
+  ],
+  [
+   0.25037,
+   0.48889,
+   0.0055,
+   2
+  ],
+  [
+   0.26103,
+   0.41961,
+   0.0055,
+   2
+  ],
+  [
+   0.24449,
+   0.48954,
+   0.0055,
+   2
+  ],
+  [
+   0.24044,
+   0.63268,
+   0.0055,
+   2
+  ],
+  [
+   0.25515,
+   0.4183,
+   0.0055,
+   2
+  ],
+  [
+   0.29191,
+   0.53203,
+   0.0055,
+   3
+  ],
+  [
+   0.29559,
+   0.4915,
+   0.0055,
+   3
+  ],
+  [
+   0.29081,
+   0.6268,
+   0.0055,
+   3
+  ],
+  [
+   0.36176,
+   0.43987,
+   0.0055,
+   4
+  ],
+  [
+   0.35956,
+   0.46536,
+   0.0055,
+   4
+  ],
+  [
+   0.35772,
+   0.49542,
+   0.0055,
+   4
+  ],
+  [
+   0.36434,
+   0.52745,
+   0.0055,
+   4
+  ],
+  [
+   0.36103,
+   0.51765,
+   0.0055,
+   4
+  ],
+  [
+   0.3625,
+   0.4915,
+   0.0055,
+   4
+  ],
+  [
+   0.35846,
+   0.48039,
+   0.0055,
+   4
+  ],
+  [
+   0.60809,
+   0.62157,
+   0.0045,
+   5
+  ],
+  [
+   0.60551,
+   0.63399,
+   0.0045,
+   5
+  ],
+  [
+   0.59926,
+   0.61242,
+   0.0045,
+   5
+  ],
+  [
+   0.64926,
+   0.50654,
+   0.0045,
+   6
+  ],
+  [
+   0.64596,
+   0.52026,
+   0.0045,
+   6
+  ],
+  [
+   0.63824,
+   0.52222,
+   0.0045,
+   6
+  ],
+  [
+   0.63897,
+   0.50588,
+   0.0045,
+   6
+  ],
+  [
+   0.64559,
+   0.53856,
+   0.0045,
+   6
+  ],
+  [
+   0.74007,
+   0.61765,
+   0.0045,
+   7
+  ],
+  [
+   0.73603,
+   0.63268,
+   0.0045,
+   7
+  ],
+  [
+   0.67132,
+   0.44314,
+   0.0045,
+   8
+  ],
+  [
+   0.68088,
+   0.44248,
+   0.0045,
+   8
+  ],
+  [
+   0.68015,
+   0.4281,
+   0.0045,
+   8
+  ],
+  [
+   0.68088,
+   0.45752,
+   0.0045,
+   8
+  ],
+  [
+   0.66875,
+   0.42157,
+   0.0045,
+   8
+  ],
+  [
+   0.77096,
+   0.54771,
+   0.0045,
+   9
+  ],
+  [
+   0.76287,
+   0.57124,
+   0.0045,
+   9
+  ],
+  [
+   0.75221,
+   0.59085,
+   0.0045,
+   9
+  ],
+  [
+   0.66801,
+   0.35098,
+   0.0045,
+   10
+  ],
+  [
+   0.68125,
+   0.34379,
+   0.0045,
+   10
+  ],
+  [
+   0.66912,
+   0.3719,
+   0.0045,
+   10
+  ],
+  [
+   0.67022,
+   0.32418,
+   0.0045,
+   10
+  ],
+  [
+   0.68382,
+   0.33007,
+   0.0045,
+   10
+  ]
+ ]
+}

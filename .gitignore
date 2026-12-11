@@ -1,0 +1,10 @@
+.env.local
+.env*.local
+node_modules/
+dist/
+ref/
+.venv/
+pipeline/cache/
+screenshots/ref/
+pipeline/work/
+__pycache__/
