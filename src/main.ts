@@ -1,5 +1,6 @@
 // Aurelia: estado de la experiencia, interacción y DOM.
 import { loadImage, Renderer } from "./renderer";
+import { initShop } from "./shop";
 import type { Manifest, Mood, Piece, Rect, RenderState, Tuning } from "./types";
 
 const TUNING: Tuning = {
@@ -443,6 +444,17 @@ async function boot() {
   }
   const addToBag = (p: Piece) => { bag.set(p.id, (bag.get(p.id) ?? 0) + 1); bagNote.classList.add("is-gone"); renderBag(); };
 
+  // --- tienda bajo el hero: "verla en la mano" sube al hero y abre el primer plano ---
+  const shop = initShop(pieces, {
+    add: (p) => { addToBag(p); setBag(true); },
+    inspect: async (p) => {
+      if (!ready || mode === "transition") return;
+      scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      for (let t = 0; t < 60 && scrollY > 2; t++) await wait(25);
+      openDetail(p);
+    },
+  });
+
   // --- primer plano ---
   function fillPanel(p: Piece) {
     panel.classList.remove("side-left", "side-right");
@@ -500,7 +512,7 @@ async function boot() {
       await Promise.race([plate, wait(220)]);
       if (tok !== navToken) return;
     }
-    const from = [...baseRect] as Rect, to = p.zoomRect;
+    const from = [...baseRect] as Rect, to = detailRect(p);
     await Promise.all([
       isolate(p.id, instant),
       tween("zoom", 0, 1, instant ? 0 : 460, (n) => {
@@ -536,6 +548,16 @@ async function boot() {
     })();
   }
 
+  /** En pantallas verticales: pieza centrada y arriba del panel, dentro del plato 4K. */
+  function detailRect(p: Piece): Rect {
+    const f = stage.clientWidth / Math.max(1, stage.clientHeight) / (m.width / m.height);
+    if (f >= 1) return p.zoomRect;
+    const [px, py, pz] = p.zoomRect, z = pz * 0.6;
+    const x = Math.min(px + pz - z * (0.5 + f / 2), Math.max(px - z * (0.5 - f / 2), p.center[0] - z / 2));
+    const y = Math.min(py + pz - z, Math.max(py, p.center[1] - z * 0.22));
+    return [x, y, z, z];
+  }
+
   async function closeDetail() {
     if (!current || mode === "stage") return;
     const tok = ++navToken;
@@ -546,7 +568,7 @@ async function boot() {
     const from = [...baseRect] as Rect;
     await Promise.all([
       tween("plate", S.detailPlateBlend, 0, 200, (v) => (S.detailPlateBlend = v)),
-      tween("zoom", 0, 1, 420, (n) => (baseRect = [0, 1, 2, 3].map((i) => lerp(from[i], FULL[i], n)) as Rect), easeInOutQuart),
+      tween("zoom", 0, 1, 420, (n) => (baseRect = [0, 1, 2, 3].map((i) => lerp(from[i], [stageX, 0, 1, 1][i], n)) as Rect), easeInOutQuart),
       isolate(null),
     ]);
     if (tok !== navToken) return;
@@ -572,6 +594,7 @@ async function boot() {
   dayBtn.onclick = () => setMood("day");
   nightBtn.onclick = () => setMood("night");
   $("wordmarkBtn").onclick = () => {
+    if (scrollY > 0) scrollTo({ top: 0, behavior: "smooth" });
     if (mode === "stage") { if (opticsPinned) { opticsPinned = false; syncOptics(); } }
     else closeDetail();
   };
@@ -638,6 +661,22 @@ async function boot() {
     stage.classList.remove("is-optics-drag");
     if (stage.hasPointerCapture(e.pointerId)) stage.releasePointerCapture(e.pointerId);
   };
+  // móvil vertical: deslizar en horizontal recorre la mano; el scroll vertical sigue siendo de la página
+  let stageX = 0, swipe: { x: number; ox: number } | null = null, swiped = false;
+  const panRange = () => Math.max(0, (1 - stage.clientWidth / Math.max(1, stage.clientHeight) / (m.width / m.height)) / 2);
+  stage.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "touch" && mode === "stage" && panRange() > 0) { swipe = { x: e.clientX, ox: stageX }; swiped = false; }
+  });
+  stage.addEventListener("pointermove", (e) => {
+    if (!swipe) return;
+    const dx = e.clientX - swipe.x, r = panRange();
+    if (Math.abs(dx) > 8) swiped = true;
+    stageX = baseRect[0] = Math.max(-r, Math.min(r, swipe.ox - (dx / stage.clientWidth) * (1 - 2 * r)));
+    kick();
+  });
+  const endSwipe = () => { swipe = null; };
+  stage.addEventListener("pointercancel", endSwipe);
+  stage.addEventListener("pointerup", endSwipe);
   stage.addEventListener("pointerup", endDrag);
   stage.addEventListener("pointercancel", endDrag);
   addEventListener("pointermove", (e) => {
@@ -666,6 +705,7 @@ async function boot() {
     kick();
   });
   stage.addEventListener("click", (e) => {
+    if (swiped) { swiped = false; return; }
     if (dragging || opticsOn()) return;
     if (mode === "detail") { closeDetail(); return; }
     if (mode !== "stage") return;
@@ -677,7 +717,7 @@ async function boot() {
     if (!ready) return;
     const t = e.target as HTMLElement | null;
     if (t && /INPUT|TEXTAREA|SELECT/.test(t.tagName)) return;
-    if (e.code === "Space" && mode === "stage" && !bagOpen) {
+    if (e.code === "Space" && mode === "stage" && !bagOpen && shop.heroVisible()) {
       e.preventDefault();
       if (!opticsHeld) { opticsHeld = true; setHover(0, null); if (!opticsPinned) setSplit(ptrX / innerWidth); syncOptics(); }
     } else if (e.code === "Escape") {
@@ -686,17 +726,19 @@ async function boot() {
       else closeDetail();
     } else if (mode === "detail" && !bagOpen && e.code === "ArrowRight") step(1);
     else if (mode === "detail" && !bagOpen && e.code === "ArrowLeft") step(-1);
-    else if (mode === "stage" && !bagOpen && /^[0-9]$/.test(e.key)) togglePiece(e.key === "0" ? 10 : Number(e.key));
+    else if (mode === "stage" && !bagOpen && shop.heroVisible() && /^[0-9]$/.test(e.key)) togglePiece(e.key === "0" ? 10 : Number(e.key));
     else if (e.key === "d" || e.key === "D") setMood("day");
     else if (e.key === "n" || e.key === "N") setMood("night");
   });
   addEventListener("keyup", (e) => { if (e.code === "Space" && opticsHeld) { opticsHeld = false; syncOptics(); } });
-  addEventListener("resize", () => { gl.resize(innerWidth, innerHeight); kick(); if (testMode) gl.render(S); });
+  addEventListener("resize", () => {
+    gl.resize(stage.clientWidth, stage.clientHeight);
+    if (mode === "stage") { const r = panRange(); stageX = baseRect[0] = Math.max(-r, Math.min(r, stageX)); } kick(); if (testMode) gl.render(S); });
 
   // --- carga ---
   renderBag();
   syncTray();
-  gl.resize(innerWidth, innerHeight);
+  gl.resize(stage.clientWidth, stage.clientHeight);
   await Promise.all([gl.load(m), lookup.load("./assets/maps/lookup_hit.png"), Promise.all(thumbDecodes), Promise.race([document.fonts.ready, wait(1200)])]);
 
   if (testMode) {

@@ -24,31 +24,19 @@
         </div>
       </div>
 
-      <main class="stage-viewport" id="stageViewport">
-        <canvas id="glCanvas" class="stage-canvas"></canvas>
-        <img id="macroA" class="macro-media hidden" alt="" decoding="async" />
-        <img id="macroB" class="macro-media hidden" alt="" decoding="async" />
-
-        <div id="opticsDivider" class="optics-divider hidden" aria-hidden="true">
-          <div class="optics-handle" id="opticsHandle"><span class="optics-arrows"></span></div>
-          <div class="optics-readout" id="opticsReadout">
-            <span id="readoutDepth">0.46 m</span><span class="readout-sep">/</span><span id="readoutLabel">Travertine</span>
-          </div>
-          <div class="optics-side-tag optics-side-left">Photograph</div>
-          <div class="optics-side-tag optics-side-right" id="opticsRightTag">Perception</div>
-        </div>
-        <div id="opticsBandTags" class="optics-band-tags hidden" aria-hidden="true">
-          <span>Normals</span><span>Depth</span><span>Materials</span><span>Instances</span>
-        </div>
-      </main>
-
       <header class="top-bar">
         <button class="wordmark" id="wordmarkBtn" type="button" aria-label="Aurelia home">Aurelia</button>
         <div class="hover-whisper" id="hoverWhisper" aria-live="polite">
           <div class="whisper-title" id="whisperTitle"></div>
           <div class="whisper-meta" id="whisperMeta"></div>
         </div>
-        <nav class="top-actions" aria-label="Lighting and bag">
+        <nav class="top-actions" aria-label="Site">
+          <div class="site-links">
+            <a class="text-btn" href="#collection">Collection</a>
+            <a class="text-btn" href="#atelier">Atelier</a>
+            <a class="text-btn" href="#reviews">Reviews</a>
+            <a class="text-btn" href="#contact">Contact</a>
+          </div>
           <div class="mood-switch" role="group" aria-label="Lighting">
             <button class="icon-btn active" id="dayBtn" type="button" aria-label="Day light" aria-pressed="true" title="Day (D)">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true">
@@ -68,8 +56,37 @@
             </svg>
             <span class="bag-count is-gone" id="bagCount">0</span>
           </button>
+          <button class="icon-btn menu-btn" type="button" popovertarget="mobileMenu" aria-label="Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16" /></svg>
+          </button>
         </nav>
       </header>
+      <nav class="mobile-menu" id="mobileMenu" popover aria-label="Menu">
+        <a href="#collection">Collection</a>
+        <a href="#atelier">Atelier</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#care">Client care</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <section class="hero" id="top" aria-label="Try the collection on the hand">
+      <div class="stage-viewport" id="stageViewport">
+        <canvas id="glCanvas" class="stage-canvas"></canvas>
+        <img id="macroA" class="macro-media hidden" alt="" decoding="async" />
+        <img id="macroB" class="macro-media hidden" alt="" decoding="async" />
+
+        <div id="opticsDivider" class="optics-divider hidden" aria-hidden="true">
+          <div class="optics-handle" id="opticsHandle"><span class="optics-arrows"></span></div>
+          <div class="optics-readout" id="opticsReadout">
+            <span id="readoutDepth">0.46 m</span><span class="readout-sep">/</span><span id="readoutLabel">Travertine</span>
+          </div>
+          <div class="optics-side-tag optics-side-left">Photograph</div>
+          <div class="optics-side-tag optics-side-right" id="opticsRightTag">Perception</div>
+        </div>
+        <div id="opticsBandTags" class="optics-band-tags hidden" aria-hidden="true">
+          <span>Normals</span><span>Depth</span><span>Materials</span><span>Instances</span>
+        </div>
+      </div>
 
       <aside class="detail-panel hidden" id="detailPanel" aria-label="Piece details">
         <div class="detail-inner">
@@ -124,11 +141,176 @@
         <button class="text-btn" data-layer="4" type="button">Instances</button>
       </div>
 
-      <footer class="bottom-bar" id="bottomBar">
+      <div class="bottom-bar" id="bottomBar">
         <div class="tray" id="pieceTray" aria-label="Jewellery pieces"></div>
         <div class="utility-links">
           <button class="text-btn" id="opticsToggleBtn" type="button" title="Perception layers (hold Space)">Optics</button>
           <button class="text-btn" id="wearAllBtn" type="button">Clear all</button>
+          <a class="text-btn" href="#collection">Shop</a>
+        </div>
+      </div>
+      </section>
+      <main class="site">
+        <section class="section collection" id="collection" aria-labelledby="collectionTitle">
+          <div class="section-head">
+            <h2 class="display" id="collectionTitle">The collection</h2>
+            <p class="lede">Ten pieces in 18k gold, photographed on the same hand you just dressed. Switch to night and every photo relights.</p>
+          </div>
+          <div class="filters" role="group" aria-label="Filter pieces">
+            <button class="filter is-on" type="button" data-filter="all" aria-pressed="true">All <span id="countAll"></span></button>
+            <button class="filter" type="button" data-filter="Wrist" aria-pressed="false">Bracelets <span id="countWrist"></span></button>
+            <button class="filter" type="button" data-filter="Rings" aria-pressed="false">Rings <span id="countRings"></span></button>
+          </div>
+          <div class="product-grid" id="productGrid"></div>
+        </section>
+
+        <section class="section atelier" id="atelier" aria-labelledby="atelierTitle">
+          <figure class="atelier-media">
+            <img class="mood-img is-day" src="./assets/cards/atelier_day.webp" alt="Crown Round Solitaire seen from the side, four prongs holding a round diamond" loading="lazy" decoding="async" width="1600" height="900" />
+            <img class="mood-img is-night" src="./assets/cards/atelier_night.webp" alt="" loading="lazy" decoding="async" width="1600" height="900" />
+          </figure>
+          <div class="atelier-copy">
+            <h2 class="display" id="atelierTitle">Set by hand, one stone at a time</h2>
+            <p>Every Aurelia piece is cast, set and polished in one small workshop. A setter places each diamond under a loupe and checks every prong twice before the piece leaves the bench.</p>
+            <dl class="facts">
+              <div><dt>Gold</dt><dd>Recycled 18k, alloyed in house</dd></div>
+              <div><dt>Diamonds</dt><dd>Natural, graded by GIA from 0.30 ct</dd></div>
+              <div><dt>Making time</dt><dd>Three to six weeks per piece</dd></div>
+            </dl>
+          </div>
+        </section>
+
+        <!-- Testimonios de ejemplo: reemplazar por reseñas reales antes de publicar -->
+        <section class="section reviews" id="reviews" aria-labelledby="reviewsTitle">
+          <h2 class="display" id="reviewsTitle">Worn every day</h2>
+          <div class="quotes">
+            <figure class="quote">
+              <blockquote>I tried the whole stack on the hand before ordering. The bangle arrived exactly as it looked at night on the screen.</blockquote>
+              <figcaption><span class="who">Valeria M.</span><span class="where">San Juan, Pavé Hinged Bangle</span></figcaption>
+            </figure>
+            <figure class="quote">
+              <blockquote>They resized my solitaire in four days and sent photos of the prongs before shipping it back.</blockquote>
+              <figcaption><span class="who">Daniela R.</span><span class="where">Bogotá, Crown Round Solitaire</span></figcaption>
+            </figure>
+            <figure class="quote">
+              <blockquote>I asked about the paperclip on WhatsApp at ten at night and had an answer before I went to bed.</blockquote>
+              <figcaption><span class="who">Andrés P.</span><span class="where">Miami, Pavé Paperclip Bracelet</span></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="section care" id="care" aria-labelledby="careTitle">
+          <h2 class="display" id="careTitle">Client care</h2>
+          <ul class="services">
+            <li><h3>Insured shipping</h3><p>Free, in 3 to 5 business days. A signature is needed at delivery.</p></li>
+            <li><h3>30-day returns</h3><p>Return any unworn piece within 30 days for a full refund.</p></li>
+            <li><h3>Free resizing</h3><p>Rings are resized once at no cost during the first year.</p></li>
+            <li><h3>Lifetime care</h3><p>Send a piece back once a year for cleaning and a prong check.</p></li>
+          </ul>
+          <div class="faq">
+            <details>
+              <summary>How do I find my ring size?</summary>
+              <p>Ask us on WhatsApp for a free sizer. We post it the same day, and you send us the number that fits.</p>
+            </details>
+            <details>
+              <summary>Are the diamonds certified?</summary>
+              <p>Yes. Stones from 0.30 ct come with a GIA report. Smaller pavé stones come with our own quality card.</p>
+            </details>
+            <details>
+              <summary>Which payment methods do you accept?</summary>
+              <p>Credit and debit cards, Apple Pay and bank transfer. Pieces over $5,000 can be paid in three monthly parts.</p>
+            </details>
+            <details>
+              <summary>Can I see a piece before I buy it?</summary>
+              <p>Yes. Book a private viewing in our showroom or on a video call, and a jeweller shows you the piece live.</p>
+            </details>
+            <details>
+              <summary>Do you ship outside the United States?</summary>
+              <p>We ship to Puerto Rico, Mexico, Colombia, Chile and Spain. Duties are shown before you pay.</p>
+            </details>
+          </div>
+        </section>
+
+        <!-- Datos de contacto de ejemplo: cambiar número, correo y dirección -->
+        <section class="section contact" id="contact" aria-labelledby="contactTitle">
+          <div class="contact-copy">
+            <h2 class="display" id="contactTitle">Talk to a jeweller</h2>
+            <p class="lede">Ask about sizes, stones or a custom piece. A jeweller answers, not a bot.</p>
+            <ul class="channels">
+              <li><a href="https://wa.me/17870000000" target="_blank" rel="noopener"><span class="ch-name">WhatsApp</span><span class="ch-meta">Replies within the hour, 9 am to 9 pm</span></a></li>
+              <li><a href="mailto:atelier@aurelia.example"><span class="ch-name">Email</span><span class="ch-meta">atelier@aurelia.example</span></a></li>
+              <li><a href="#contactForm"><span class="ch-name">Private viewing</span><span class="ch-meta">In the showroom or by video call</span></a></li>
+            </ul>
+            <address class="showroom">Calle San Francisco 250, Old San Juan<br />Tuesday to Saturday, 11 am to 7 pm</address>
+          </div>
+          <form class="contact-form" id="contactForm" data-whatsapp="17870000000" novalidate>
+            <label>Name<input name="name" autocomplete="name" required /></label>
+            <label>Email<input name="email" type="email" autocomplete="email" required /></label>
+            <label>Piece<select name="piece" id="pieceSelect"><option value="">Not sure yet</option></select></label>
+            <label>Message<textarea name="message" rows="4" required placeholder="I would like to see the Crown Round Solitaire in a size 6."></textarea></label>
+            <button class="purchase-btn" type="submit">Send on WhatsApp</button>
+            <p class="form-note" id="formNote" role="status"></p>
+          </form>
+        </section>
+      </main>
+
+
+      <!-- Página de producto: crece desde la tarjeta de la colección -->
+      <div class="pv" id="productView" role="dialog" aria-modal="true" aria-labelledby="pvTitle" hidden>
+        <div class="pv-media" id="pvMedia">
+          <div class="pv-frame" id="pvFrame">
+            <img class="pv-img mood-img is-day" id="pvImgDay" alt="" decoding="async" />
+            <img class="pv-img mood-img is-night" id="pvImgNight" alt="" decoding="async" />
+          </div>
+        </div>
+        <aside class="detail-panel pv-panel" id="pvPanel">
+          <div class="detail-inner">
+            <h2 class="detail-title" id="pvTitle"></h2>
+            <p class="detail-desc" id="pvDesc"></p>
+            <dl class="detail-specs">
+              <div class="spec-row"><dt>Metal</dt><dd id="pvMetal"></dd></div>
+              <div class="spec-row"><dt>Stones</dt><dd id="pvStones"></dd></div>
+              <div class="spec-row"><dt>Price</dt><dd id="pvPrice"></dd></div>
+            </dl>
+            <div class="detail-actions">
+              <button class="purchase-btn" id="pvAdd" type="button">Add to bag</button>
+              <button class="action-link" id="pvTry" type="button">Try it on the hand</button>
+              <button class="action-link" id="pvClose" type="button">Back to the collection</button>
+            </div>
+            <div class="detail-pager">
+              <button class="arrow-btn" id="pvPrev" type="button" aria-label="Previous piece">
+                <svg width="24" height="12" viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 6H2" /><path d="M7 1.5 2 6l5 4.5" /></svg>
+              </button>
+              <button class="arrow-btn" id="pvNext" type="button" aria-label="Next piece">
+                <svg width="24" height="12" viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h21" /><path d="M17 1.5 22 6l-5 4.5" /></svg>
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="site-footer">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="footer-wordmark" href="#top">Aurelia</a>
+            <form class="newsletter" id="newsletterForm" novalidate>
+              <label for="newsEmail">New pieces, once a month</label>
+              <div class="news-row">
+                <input id="newsEmail" name="email" type="email" autocomplete="email" placeholder="Your email" required />
+                <button type="submit">Subscribe</button>
+              </div>
+              <p class="form-note" id="newsNote" role="status"></p>
+            </form>
+          </div>
+          <nav class="footer-cols" aria-label="Footer">
+            <div><h3>Shop</h3><a href="#collection" data-filter-link="Wrist">Bracelets</a><a href="#collection" data-filter-link="Rings">Rings</a><a href="#top">Try on the hand</a></div>
+            <div><h3>Client care</h3><a href="#care">Shipping and returns</a><a href="#care">Resizing</a><a href="#care">Questions</a></div>
+            <div><h3>Contact</h3><a href="https://wa.me/17870000000" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:atelier@aurelia.example">Email</a><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a></div>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 Aurelia Fine Jewellery</span>
+          <span class="legal"><a href="#">Privacy</a><a href="#">Terms</a></span>
         </div>
       </footer>
     </div>
